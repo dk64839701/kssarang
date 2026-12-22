@@ -58,7 +58,7 @@ export default function LoginPage() {
           관리자 로그인
         </h1>
         <p className="text-sm text-center mb-8" style={{ color: "#9ca3af" }}>
-          친사's Blog
+          친사&apos;s Blog
         </p>
 
         <form onSubmit={handleLogin} className="space-y-4">
