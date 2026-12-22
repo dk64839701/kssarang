@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 
 const topics = [
@@ -79,11 +80,15 @@ export default function TopicCarousel() {
       {/* 배경 이미지 */}
       {topic.images.length === 2 ? (
         <div className="flex w-full h-full">
-          <img src={topic.images[0]} alt="한국" className="w-1/2 h-full object-cover" />
-          <img src={topic.images[1]} alt="아제르바이잔" className="w-1/2 h-full object-cover" />
+          <div className="relative w-1/2 h-full">
+            <Image src={topic.images[0]} alt="한국" fill unoptimized loading="eager" className="object-cover" />
+          </div>
+          <div className="relative w-1/2 h-full">
+            <Image src={topic.images[1]} alt="아제르바이잔" fill unoptimized loading="eager" className="object-cover" />
+          </div>
         </div>
       ) : (
-        <img src={topic.images[0]} alt={topic.title} className="w-full h-full object-cover" />
+        <Image src={topic.images[0]} alt={topic.title} fill unoptimized loading="eager" className="object-cover" />
       )}
 
       {/* 그라디언트 오버레이 */}

@@ -25,36 +25,28 @@ function EditForm() {
   const [imageAlign, setImageAlign] = useState("center");
 
   useEffect(() => {
-    if (slugParam) handleLoad(slugParam);
+    if (!slugParam) return;
+
+    fetch(`/api/posts/${slugParam}`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.error) {
+          setMessage(`❌ ${data.error}`);
+          return;
+        }
+
+        setTitle(data.title);
+        setCategory(data.category);
+        setDescription(data.description);
+        setContent(data.content);
+        setDate(data.date);
+        setLoaded(true);
+        setMessage("✅ 글을 불러왔습니다. 수정 후 저장하세요.");
+      })
+      .catch(() => {
+        setMessage("❌ 글 불러오기 실패");
+      });
   }, [slugParam]);
-
-  const handleLoad = async (s?: string) => {
-    const targetSlug = s || slug;
-    if (!targetSlug) {
-      setMessage("❌ URL 주소를 입력하세요");
-      return;
-    }
-
-    try {
-      const res = await fetch(`/api/posts/${targetSlug}`);
-      const data = await res.json();
-
-      if (data.error) {
-        setMessage(`❌ ${data.error}`);
-        return;
-      }
-
-      setTitle(data.title);
-      setCategory(data.category);
-      setDescription(data.description);
-      setContent(data.content);
-      setDate(data.date);
-      setLoaded(true);
-      setMessage("✅ 글을 불러왔습니다. 수정 후 저장하세요.");
-    } catch {
-      setMessage("❌ 글 불러오기 실패");
-    }
-  };
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
