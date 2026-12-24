@@ -27,9 +27,17 @@ function EditForm() {
   useEffect(() => {
     if (!slugParam) return;
 
-    fetch(`/api/posts/${slugParam}`)
-      .then((res) => res.json())
+    fetch(`/api/posts/${encodeURIComponent(slugParam)}`)
+      .then((res) => {
+        if (res.status === 401) {
+          router.replace("/admin/login");
+          return null;
+        }
+        return res.json();
+      })
       .then((data) => {
+        if (!data) return;
+
         if (data.error) {
           setMessage(`❌ ${data.error}`);
           return;
@@ -46,7 +54,7 @@ function EditForm() {
       .catch(() => {
         setMessage("❌ 글 불러오기 실패");
       });
-  }, [slugParam]);
+  }, [router, slugParam]);
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

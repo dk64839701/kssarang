@@ -127,7 +127,7 @@ export default function AdminPage() {
               </div>
               <div className="flex gap-2">
                 <button
-                  onClick={() => router.push(`/admin/edit?slug=${post.slug}`)}
+                  onClick={() => router.push(`/admin/edit?slug=${encodeURIComponent(post.slug)}`)}
                   style={{
                     backgroundColor: "#f3f4f6",
                     color: "#4b5563",
